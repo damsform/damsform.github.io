@@ -1,658 +1,307 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GitHub 本周精选 · 2026-12-01</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #1a1a1a;
-    overflow: hidden;
-    height: 100vh;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .carousel {
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .slides {
-    display: flex;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    height: 100%;
-    will-change: transform;
-  }
-
-  .slide {
-    min-width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    position: relative;
-  }
-
-  /* 封面页 */
-  .slide-cover {
-    background: linear-gradient(135deg, #A63826 0%, #8B2E1F 100%);
-    flex-direction: column;
-    justify-content: center;
-    text-align: left;
-    padding: 3rem;
-  }
-
-  .cover-content {
-    max-width: 600px;
-    width: 100%;
-  }
-
-  .github-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .github-logo svg {
-    width: 32px;
-    height: 32px;
-    fill: white;
-  }
-
-  .github-logo span {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: white;
-  }
-
-  .subtitle {
-    font-size: 1rem;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.05em;
-  }
-
-  .main-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: white;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-
-  .main-title .top-n {
-    color: rgba(255,255,255,0.8);
-    font-weight: 600;
-  }
-
-  .date-range {
-    font-size: 1rem;
-    color: rgba(255,255,255,0.9);
-    margin-bottom: 3rem;
-  }
-
-  .swipe-hint {
-    position: absolute;
-    bottom: 2rem;
-    left: 3rem;
-    color: rgba(255,255,255,0.6);
-    font-size: 0.875rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .swipe-hint::after {
-    content: '→';
-    font-size: 1.25rem;
-    animation: bounce 1.5s infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(8px); }
-  }
-
-  .watermark {
-    position: absolute;
-    right: -2rem;
-    bottom: -2rem;
-    font-size: 20rem;
-    font-weight: 700;
-    color: rgba(255,255,255,0.03);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  /* 项目页 */
-  .slide-project {
-    background: linear-gradient(135deg, #FAF7F2 0%, #F5F0E8 100%);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 3rem;
-  }
-
-  .rank-watermark {
-    position: absolute;
-    right: 2rem;
-    top: 1rem;
-    font-size: 12rem;
-    font-weight: 700;
-    color: rgba(0,0,0,0.04);
-    line-height: 1;
-    pointer-events: none;
-    font-family: 'Inter', sans-serif;
-  }
-
-  .project-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .lang-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .project-name {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .stars-badge {
-    background: #FF6B35;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-bottom: 2rem;
-  }
-
-  .project-desc {
-    font-size: 1.25rem;
-    color: #4a4a4a;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-    max-width: 600px;
-  }
-
-  .project-stats {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 2rem;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    color: #888;
-    margin-bottom: 0.25rem;
-  }
-
-  .stat-value {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #1a1a1a;
-  }
-
-  .project-highlights {
-    background: rgba(255,255,255,0.6);
-    padding: 1.5rem;
-    border-radius: 12px;
-    max-width: 600px;
-  }
-
-  .highlight-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 0.75rem;
-  }
-
-  .highlight-text {
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.5;
-  }
-
-  /* 页码指示器 */
-  .indicators {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 0.5rem;
-    z-index: 100;
-  }
-
-  .indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    transition: all 0.3s ease;
-  }
-
-  .indicator.active {
-    width: 24px;
-    border-radius: 4px;
-    background: white;
-  }
-
-  @media (max-width: 768px) {
-    .main-title { font-size: 2rem; }
-    .project-name { font-size: 1.25rem; }
-    .project-desc { font-size: 1.1rem; }
-    .slide { padding: 2rem; }
-    .slide-cover { padding: 2rem; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 本周精选 Top 10 · 2026-12-02</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .project {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .project:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .rank {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 16px;
+        }
+        .project-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .project-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #24292e;
+        }
+        .project-name a {
+            color: #24292e;
+            text-decoration: none;
+        }
+        .project-name a:hover {
+            color: #667eea;
+        }
+        .stars-badge {
+            margin-left: auto;
+            background: #fff3cd;
+            color: #856404;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        .desc-zh {
+            color: #586069;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+        .highlight {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+        .meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 0.9em;
+            color: #6a737d;
+        }
+        .lang {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-<div class="carousel">
-  <div class="slides" id="slides">
-    <!-- 封面 -->
-    <div class="slide slide-cover">
-      <div class="cover-content">
-        <div class="github-logo">
-          <svg viewBox="0 0 16 16">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
-          <span>GitHub</span>
+    <div class="container">
+        <header>
+            <h1>📊 GitHub 本周精选 Top 10</h1>
+            <div class="subtitle">2026-12-02</div>
+        </header>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">1</span>
+                <span class="project-name">
+                    <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank">elementalsouls/Claude-BugHunter</a>
+                </span>
+                <span class="stars-badge">⭐ +10,452 this week</span>
+            </div>
+            <div class="desc-zh">Claude Code 漏洞猎手技能包，85个技能+16个命令，覆盖24类漏洞</div>
+            <div class="highlight">💡 AI红队神器，一键挖洞</div>
+            <div class="meta">
+                <span>⭐ 31,823 total</span>
+                <span>🍴 3,221 forks</span>
+                <span>📝 Python</span>
+            </div>
         </div>
-        <div class="subtitle">本周精选</div>
-        <h1 class="main-title">最火开源项目 <span class="top-n">Top 10</span></h1>
-        <div class="date-range">11月23日 - 11月29日</div>
-      </div>
-      <div class="swipe-hint">滑动</div>
-      <div class="watermark">10</div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">2</span>
+                <span class="project-name">
+                    <a href="https://github.com/zhouxiaoka/autoclip" target="_blank">zhouxiaoka/autoclip</a>
+                </span>
+                <span class="stars-badge">⭐ +4,950 this week</span>
+            </div>
+            <div class="desc-zh">开源AI视频剪辑工具，长视频自动剪短视频，生成字幕封面</div>
+            <div class="highlight">💡 一键出片，告别手动剪辑</div>
+            <div class="meta">
+                <span>⭐ 20,236 total</span>
+                <span>🍴 2,885 forks</span>
+                <span>📝 Python</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">3</span>
+                <span class="project-name">
+                    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank">mvanhorn/last30days-skill</a>
+                </span>
+                <span class="stars-badge">⭐ +4,939 this week</span>
+            </div>
+            <div class="desc-zh">AI Agent技能，跨平台研究任意话题并生成摘要</div>
+            <div class="highlight">💡 全网情报，一键汇总</div>
+            <div class="meta">
+                <span>⭐ 78,976 total</span>
+                <span>🍴 7,148 forks</span>
+                <span>📝 Python</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">4</span>
+                <span class="project-name">
+                    <a href="https://github.com/affaan-m/ECC" target="_blank">affaan-m/ECC</a>
+                </span>
+                <span class="stars-badge">⭐ +4,580 this week</span>
+            </div>
+            <div class="desc-zh">Agent性能优化系统，技能/记忆/安全一体化</div>
+            <div class="highlight">💡 Agent加速器，性能拉满</div>
+            <div class="meta">
+                <span>⭐ 314,602 total</span>
+                <span>🍴 46,146 forks</span>
+                <span>📝 JavaScript</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">5</span>
+                <span class="project-name">
+                    <a href="https://github.com/jingyaogong/minimind" target="_blank">jingyaogong/minimind</a>
+                </span>
+                <span class="stars-badge">⭐ +4,273 this week</span>
+            </div>
+            <div class="desc-zh">两小时从零训练64M大模型，完整教程</div>
+            <div class="highlight">💡 2小时训出你的大模型</div>
+            <div class="meta">
+                <span>⭐ 74,318 total</span>
+                <span>🍴 9,863 forks</span>
+                <span>📝 Python</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">6</span>
+                <span class="project-name">
+                    <a href="https://github.com/anthropics/skills" target="_blank">anthropics/skills</a>
+                </span>
+                <span class="stars-badge">⭐ +3,492 this week</span>
+            </div>
+            <div class="desc-zh">Anthropic官方Agent技能仓库</div>
+            <div class="highlight">💡 官方技能库，开箱即用</div>
+            <div class="meta">
+                <span>⭐ 203,280 total</span>
+                <span>🍴 23,797 forks</span>
+                <span>📝 Python</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">7</span>
+                <span class="project-name">
+                    <a href="https://github.com/kajisho5/ffmpeg-skill" target="_blank">kajisho5/ffmpeg-skill</a>
+                </span>
+                <span class="stars-badge">⭐ +2,804 this week</span>
+            </div>
+            <div class="desc-zh">本地视频编辑器，42个FFmpeg工具+MCP服务</div>
+            <div class="highlight">💡 本地剪辑，无需云端</div>
+            <div class="meta">
+                <span>⭐ 13,403 total</span>
+                <span>🍴 1,065 forks</span>
+                <span>📝 Python</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">8</span>
+                <span class="project-name">
+                    <a href="https://github.com/google-labs-code/stitch-skills" target="_blank">google-labs-code/stitch-skills</a>
+                </span>
+                <span class="stars-badge">⭐ +2,622 this week</span>
+            </div>
+            <div class="desc-zh">Agent技能库，兼容Stitch MCP和主流编码Agent</div>
+            <div class="highlight">💡 Google出品，技能丰富</div>
+            <div class="meta">
+                <span>⭐ 15,297 total</span>
+                <span>🍴 1,844 forks</span>
+                <span>📝 TypeScript</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">9</span>
+                <span class="project-name">
+                    <a href="https://github.com/n8n-io/nod" target="_blank">n8n-io/nod</a>
+                </span>
+                <span class="stars-badge">⭐ +2,504 this week</span>
+            </div>
+            <div class="desc-zh">开源个人Agent，自动追发票、取消试用、准备会议</div>
+            <div class="highlight">💡 私人助理，自动跑腿</div>
+            <div class="meta">
+                <span>⭐ 6,008 total</span>
+                <span>🍴 870 forks</span>
+                <span>📝 TypeScript</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="rank">10</span>
+                <span class="project-name">
+                    <a href="https://github.com/milind-soni/OpenMausBot" target="_blank">milind-soni/OpenMausBot</a>
+                </span>
+                <span class="stars-badge">⭐ +2,348 this week</span>
+            </div>
+            <div class="desc-zh">开源Grok Bot替代品，带虚拟机的AI Bot</div>
+            <div class="highlight">💡 开源Bot，自由定制</div>
+            <div class="meta">
+                <span>⭐ 29,774 total</span>
+                <span>🍴 4,242 forks</span>
+                <span>📝 TypeScript</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>数据来源: <a href="https://github.com/trending" target="_blank">GitHub Trending</a></p>
+            <p>自动生成于 2026-12-02 10:09:25</p>
+        </footer>
     </div>
-
-    <!-- 项目 1 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">1</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">elementalsouls/Claude-BugHunter</span>
-      </div>
-      <div class="stars-badge">+10.7k ⭐ 本周</div>
-      <p class="project-desc">Claude Code 安全技能包：85个技能、16个斜杠命令，覆盖24类漏洞的681个真实报告模式，专为企业级漏洞挖掘与红队作战设计。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">30.3k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">3.1k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">AI红队神器，一键挖洞</div>
-      </div>
-    </div>
-    <!-- 项目 2 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">2</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">zhouxiaoka/autoclip</span>
-      </div>
-      <div class="stars-badge">+5.1k ⭐ 本周</div>
-      <p class="project-desc">开源 AI 视频自动剪辑工具，一键将长视频拆分为短视频，自动生成字幕、封面和发布文案，支持抖音、小红书、TikTok 等多平台。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">19.5k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">2.8k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">长视频秒变短视频神器</div>
-      </div>
-    </div>
-    <!-- 项目 3 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">3</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">mvanhorn/last30days-skill</span>
-      </div>
-      <div class="stars-badge">+4.9k ⭐ 本周</div>
-      <p class="project-desc">AI Agent 技能插件，可跨 Reddit、X、YouTube、Hacker News、Polymarket 等平台研究任意话题，并生成有据可查的综合摘要。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">78.3k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">7.0k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">全网话题一键调研汇总</div>
-      </div>
-    </div>
-    <!-- 项目 4 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">4</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#f1e05a"></span>
-        <span class="project-name">affaan-m/ECC</span>
-      </div>
-      <div class="stars-badge">+4.4k ⭐ 本周</div>
-      <p class="project-desc">AI 编程代理性能优化系统，为 Claude Code、Codex、Cursor 等工具提供技能、记忆、安全和研究驱动的开发增强。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">313.7k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">46.1k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">JavaScript</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">AI编程代理性能加速器</div>
-      </div>
-    </div>
-    <!-- 项目 5 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">5</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">jingyaogong/minimind</span>
-      </div>
-      <div class="stars-badge">+4.3k ⭐ 本周</div>
-      <p class="project-desc">从零开始，两小时内训练出你自己的 64M 参数大语言模型，极简实现，适合学习和研究。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">73.7k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">9.8k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">两小时训出你的大模型</div>
-      </div>
-    </div>
-    <!-- 项目 6 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">6</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">anthropics/skills</span>
-      </div>
-      <div class="stars-badge">+3.5k ⭐ 本周</div>
-      <p class="project-desc">Anthropic 官方 Agent Skills 公开仓库，提供标准化的 AI 代理技能集合，兼容主流编程代理工具。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">202.8k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">23.7k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">Anthropic官方技能仓库</div>
-      </div>
-    </div>
-    <!-- 项目 7 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">7</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3572A5"></span>
-        <span class="project-name">kajisho5/ffmpeg-skill</span>
-      </div>
-      <div class="stars-badge">+2.9k ⭐ 本周</div>
-      <p class="project-desc">为编程代理打造的本地视频编辑器，42个 FFmpeg 工具 + MCP 服务器，支持剪辑、字幕、响度、多平台导出，无需云端。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">13.1k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">1.0k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">Python</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">AI代理的本地视频工具箱</div>
-      </div>
-    </div>
-    <!-- 项目 8 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">8</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3178c6"></span>
-        <span class="project-name">google-labs-code/stitch-skills</span>
-      </div>
-      <div class="stars-badge">+2.6k ⭐ 本周</div>
-      <p class="project-desc">Google Labs 推出的 Agent Skills 技能库，遵循开放标准，兼容 Gemini CLI、Claude Code、Cursor 等主流编程代理。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">14.9k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">1.8k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">TypeScript</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">Google官方代理技能库</div>
-      </div>
-    </div>
-    <!-- 项目 9 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">9</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3178c6"></span>
-        <span class="project-name">milind-soni/OpenMausBot</span>
-      </div>
-      <div class="stars-badge">+2.3k ⭐ 本周</div>
-      <p class="project-desc">开源 Grok Bot 替代品，内置虚拟机供 AI 机器人使用，提供完全自主可控的 AI 交互体验。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">29.4k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">4.2k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">TypeScript</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">开源版Grok Bot替代品</div>
-      </div>
-    </div>
-    <!-- 项目 10 -->
-    <div class="slide slide-project">
-      <div class="rank-watermark">10</div>
-      <div class="project-header">
-        <span class="lang-dot" style="background:#3178c6"></span>
-        <span class="project-name">n8n-io/nod</span>
-      </div>
-      <div class="stars-badge">+2.3k ⭐ 本周</div>
-      <p class="project-desc">n8n 推出的开源个人 AI 代理，拥有独立计算机环境，可追讨发票、准备通话、取消试用订阅，行动前会征求用户同意。</p>
-      <div class="project-stats">
-        <div class="stat">
-          <span class="stat-label">总 Stars</span>
-          <span class="stat-value">5.7k</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Forks</span>
-          <span class="stat-value">828</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">语言</span>
-          <span class="stat-value">TypeScript</span>
-        </div>
-      </div>
-      <div class="project-highlights">
-        <div class="highlight-title">✨ 亮点</div>
-        <div class="highlight-text">你的私人AI管家代理</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 页码指示器 -->
-  <div class="indicators" id="indicators">
-    <div class="indicator active"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-    <div class="indicator"></div>
-  </div>
-</div>
-
-<script>
-  const slides = document.getElementById('slides');
-  const indicators = document.getElementById('indicators');
-  const totalSlides = 11;
-  let currentSlide = 0;
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  function updateSlide() {
-    slides.style.transform = `translateX(-${currentSlide * 100}%)`;
-    updateIndicators();
-  }
-
-  function updateIndicators() {
-    const dots = indicators.querySelectorAll('.indicator');
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentSlide);
-    });
-  }
-
-  function nextSlide() {
-    if (currentSlide < totalSlides - 1) {
-      currentSlide++;
-      updateSlide();
-    }
-  }
-
-  function prevSlide() {
-    if (currentSlide > 0) {
-      currentSlide--;
-      updateSlide();
-    }
-  }
-
-  // 触摸滑动
-  document.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  document.addEventListener('touchend', e => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-  }, { passive: true });
-
-  function handleSwipe() {
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) nextSlide();
-      else prevSlide();
-    }
-  }
-
-  // 键盘导航
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') nextSlide();
-    if (e.key === 'ArrowLeft') prevSlide();
-  });
-
-  // 鼠标滚轮
-  let wheelTimeout;
-  document.addEventListener('wheel', e => {
-    clearTimeout(wheelTimeout);
-    wheelTimeout = setTimeout(() => {
-      if (e.deltaY > 0) nextSlide();
-      else prevSlide();
-    }, 50);
-  }, { passive: true });
-</script>
 </body>
 </html>
