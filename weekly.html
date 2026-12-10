@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub 本周精选 Top 10 · 2026-12-09</title>
+    <title>GitHub 本周精选 Top 10 · 2026-12-10</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -12,295 +12,159 @@
             min-height: 100vh;
             padding: 40px 20px;
         }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        .subtitle {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 40px; }
+        h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.2em; opacity: 0.9; }
         .project {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;
         }
-        .project:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
+        .project:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
         .rank {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
+            display: inline-block; width: 40px; height: 40px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-right: 16px;
+            color: white; border-radius: 50%; text-align: center; line-height: 40px;
+            font-weight: bold; font-size: 1.2em; margin-right: 16px;
         }
-        .project-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .project-name {
-            font-size: 1.4em;
-            font-weight: 600;
-            color: #24292e;
-        }
-        .project-name a {
-            color: #24292e;
-            text-decoration: none;
-        }
-        .project-name a:hover {
-            color: #667eea;
-        }
+        .project-header { display: flex; align-items: center; margin-bottom: 12px; }
+        .project-name { font-size: 1.4em; font-weight: 600; color: #24292e; }
+        .project-name a { color: #24292e; text-decoration: none; }
+        .project-name a:hover { color: #667eea; }
         .stars-badge {
-            margin-left: auto;
-            background: #fff3cd;
-            color: #856404;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9em;
+            margin-left: auto; background: #fff3cd; color: #856404;
+            padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9em;
         }
-        .desc-zh {
-            color: #586069;
-            margin: 12px 0;
-            line-height: 1.6;
-        }
+        .desc-zh { color: #586069; margin: 12px 0; line-height: 1.6; }
         .highlight {
-            display: inline-block;
-            background: #e3f2fd;
-            color: #1976d2;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            margin-top: 8px;
+            display: inline-block; background: #e3f2fd; color: #1976d2;
+            padding: 4px 12px; border-radius: 12px; font-size: 0.85em; margin-top: 8px;
         }
-        .meta {
-            display: flex;
-            gap: 16px;
-            margin-top: 12px;
-            font-size: 0.9em;
-            color: #6a737d;
-        }
-        .lang {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 4px;
-        }
-        footer {
-            text-align: center;
-            color: white;
-            margin-top: 40px;
-            opacity: 0.9;
-        }
-        footer a {
-            color: white;
-            text-decoration: underline;
-        }
+        .meta { display: flex; gap: 16px; margin-top: 12px; font-size: 0.9em; color: #6a737d; }
+        footer { text-align: center; color: white; margin-top: 40px; opacity: 0.9; }
+        footer a { color: white; text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>📊 GitHub 本周精选 Top 10</h1>
-            <div class="subtitle">2026-12-09</div>
+            <div class="subtitle">2026-12-10</div>
         </header>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">1</span>
-                <span class="project-name">
-                    <a href="https://github.com/stablyai/orca" target="_blank">stablyai/orca</a>
-                </span>
-                <span class="stars-badge">⭐ +17,137 this week</span>
+                <span class="project-name"><a href="https://github.com/stablyai/orca" target="_blank">stablyai/orca</a></span>
+                <span class="stars-badge">⭐ +17,969 this week</span>
             </div>
-            <div class="desc-zh">用你自己的订阅运行一群AI机器人（Claude Code、Grok、Codex等），支持桌面、移动端和远程运行时。</div>
-            <div class="highlight">💡 多Agent机器人舰队</div>
-            <div class="meta">
-                <span>⭐ 166,660 total</span>
-                <span>🍴 10,722 forks</span>
-                <span>📝 TypeScript</span>
-            </div>
+            <div class="desc-zh">用你自己的订阅运行一群 AI 机器人（Claude Code、Grok、Codex 等），支持桌面、移动端和远程运行时</div>
+            <div class="highlight">💡 多Bot集群管理神器</div>
+            <div class="meta"><span>⭐ 169,619 total</span><span>🍴 10,894 forks</span><span>📝 TypeScript</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">2</span>
-                <span class="project-name">
-                    <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank">VoltAgent/awesome-design-md</a>
-                </span>
-                <span class="stars-badge">⭐ +7,273 this week</span>
+                <span class="project-name"><a href="https://github.com/Niko1221/Strata" target="_blank">Niko1221/Strata</a></span>
+                <span class="stars-badge">⭐ +8,593 this week</span>
             </div>
-            <div class="desc-zh">热门品牌设计系统的DESIGN.md文件合集，放入项目即可让AI编码Agent生成匹配UI。</div>
-            <div class="highlight">💡 设计文件驱动AI生成UI</div>
-            <div class="meta">
-                <span>⭐ 137,579 total</span>
-                <span>🍴 15,027 forks</span>
-                <span>📝 N/A</span>
-            </div>
+            <div class="desc-zh">在任意消费级硬件上运行大型 AI 模型，一键安装，支持 Windows/Linux/Mac，兼容 Intel、AMD、Nvidia 和 Apple 硬件</div>
+            <div class="highlight">💡 消费级硬件跑大模型</div>
+            <div class="meta"><span>⭐ 58,914 total</span><span>🍴 6,814 forks</span><span>📝 C++</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">3</span>
-                <span class="project-name">
-                    <a href="https://github.com/RinDig/icm-architect" target="_blank">RinDig/icm-architect</a>
-                </span>
-                <span class="stars-badge">⭐ +7,394 this week</span>
+                <span class="project-name"><a href="https://github.com/RinDig/icm-architect" target="_blank">RinDig/icm-architect</a></span>
+                <span class="stars-badge">⭐ +8,064 this week</span>
             </div>
-            <div class="desc-zh">Agent技能：将任何流程、想法或问题设计为ICM工作区（文件夹结构即Agent架构），或将现有文件夹重构为ICM。</div>
-            <div class="highlight">💡 文件夹即Agent架构</div>
-            <div class="meta">
-                <span>⭐ 10,080 total</span>
-                <span>🍴 974 forks</span>
-                <span>📝 Python</span>
-            </div>
+            <div class="desc-zh">Agent 技能：将任何流程、想法或问题设计为 ICM 工作区（以文件夹结构作为 Agent 架构），或重构现有文件夹</div>
+            <div class="highlight">💡 AI Agent架构设计工具</div>
+            <div class="meta"><span>⭐ 10,603 total</span><span>🍴 1,006 forks</span><span>📝 Python</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">4</span>
-                <span class="project-name">
-                    <a href="https://github.com/BaaRai/ARTEX" target="_blank">BaaRai/ARTEX</a>
-                </span>
-                <span class="stars-badge">⭐ +6,593 this week</span>
+                <span class="project-name"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank">VoltAgent/awesome-design-md</a></span>
+                <span class="stars-badge">⭐ +7,360 this week</span>
             </div>
-            <div class="desc-zh">AI自主渗透测试系统，自托管、模型无关、基于证据的发现报告。</div>
-            <div class="highlight">💡 AI自主渗透测试系统</div>
-            <div class="meta">
-                <span>⭐ 34,930 total</span>
-                <span>🍴 12,628 forks</span>
-                <span>📝 Go</span>
-            </div>
+            <div class="desc-zh">热门品牌设计系统的 DESIGN.md 文件合集，放入项目中让编码 Agent 生成匹配风格的 UI</div>
+            <div class="highlight">💡 设计系统描述文件合集</div>
+            <div class="meta"><span>⭐ 138,190 total</span><span>🍴 15,078 forks</span><span>📝 N/A</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">5</span>
-                <span class="project-name">
-                    <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank">elementalsouls/Claude-BugHunter</a>
-                </span>
-                <span class="stars-badge">⭐ +5,551 this week</span>
+                <span class="project-name"><a href="https://github.com/thesysdev/openui" target="_blank">thesysdev/openui</a></span>
+                <span class="stars-badge">⭐ +6,157 this week</span>
             </div>
-            <div class="desc-zh">Claude Code漏洞挖掘技能包，85个技能、16个斜杠命令、681个漏洞报告模板，覆盖24类漏洞。</div>
-            <div class="highlight">💡 AI漏洞猎手技能包</div>
-            <div class="meta">
-                <span>⭐ 36,762 total</span>
-                <span>🍴 3,452 forks</span>
-                <span>📝 Python</span>
-            </div>
+            <div class="desc-zh">生成式 UI 的开放标准，定义 AI 驱动的界面生成规范</div>
+            <div class="highlight">💡 生成式UI开放标准</div>
+            <div class="meta"><span>⭐ 22,097 total</span><span>🍴 1,727 forks</span><span>📝 TypeScript</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">6</span>
-                <span class="project-name">
-                    <a href="https://github.com/thesysdev/openui" target="_blank">thesysdev/openui</a>
-                </span>
-                <span class="stars-badge">⭐ +5,688 this week</span>
+                <span class="project-name"><a href="https://github.com/BaaRai/ARTEX" target="_blank">BaaRai/ARTEX</a></span>
+                <span class="stars-badge">⭐ +6,044 this week</span>
             </div>
-            <div class="desc-zh">生成式UI的开放标准，让AI动态生成交互式界面组件。</div>
-            <div class="highlight">💡 生成式UI开放标准</div>
-            <div class="meta">
-                <span>⭐ 21,584 total</span>
-                <span>🍴 1,692 forks</span>
-                <span>📝 TypeScript</span>
-            </div>
+            <div class="desc-zh">AI 自主渗透测试系统，自托管、模型无关、证据支撑的发现报告，AGPL-3.0 开源</div>
+            <div class="highlight">💡 AI自主渗透测试系统</div>
+            <div class="meta"><span>⭐ 35,753 total</span><span>🍴 12,922 forks</span><span>📝 Go</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">7</span>
-                <span class="project-name">
-                    <a href="https://github.com/affaan-m/ECC" target="_blank">affaan-m/ECC</a>
-                </span>
-                <span class="stars-badge">⭐ +5,277 this week</span>
+                <span class="project-name"><a href="https://github.com/affaan-m/ECC" target="_blank">affaan-m/ECC</a></span>
+                <span class="stars-badge">⭐ +5,239 this week</span>
             </div>
-            <div class="desc-zh">Agent Harness性能优化系统，为Claude Code、Codex、Cursor等提供技能、记忆和安全增强。</div>
-            <div class="highlight">💡 Agent性能优化系统</div>
-            <div class="meta">
-                <span>⭐ 319,578 total</span>
-                <span>🍴 46,806 forks</span>
-                <span>📝 JavaScript</span>
-            </div>
+            <div class="desc-zh">Agent 性能优化系统，为 Claude Code、Codex、Cursor 等提供技能、记忆、安全和研究优先的开发框架</div>
+            <div class="highlight">💡 Agent性能优化框架</div>
+            <div class="meta"><span>⭐ 320,292 total</span><span>🍴 46,917 forks</span><span>📝 JavaScript</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">8</span>
-                <span class="project-name">
-                    <a href="https://github.com/tt-a1i/archify" target="_blank">tt-a1i/archify</a>
-                </span>
-                <span class="stars-badge">⭐ +4,283 this week</span>
+                <span class="project-name"><a href="https://github.com/magnitudedev/magnitude" target="_blank">magnitudedev/magnitude</a></span>
+                <span class="stars-badge">⭐ +4,609 this week</span>
             </div>
-            <div class="desc-zh">将想法、计划或代码库转化为交互式图表或一页纸回答，支持10种图表类型、架构诊断和PR演示。</div>
-            <div class="highlight">💡 代码一键变架构图</div>
-            <div class="meta">
-                <span>⭐ 106,341 total</span>
-                <span>🍴 7,371 forks</span>
-                <span>📝 JavaScript</span>
-            </div>
+            <div class="desc-zh">开源推理引擎，将模型分布到 GPU、RAM 和 SSD 上，让普通 Mac/PC 也能运行，支持 Apple Silicon、NVIDIA、AMD、Intel</div>
+            <div class="highlight">💡 跨硬件分布式推理引擎</div>
+            <div class="meta"><span>⭐ 14,909 total</span><span>🍴 1,253 forks</span><span>📝 Rust</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">9</span>
-                <span class="project-name">
-                    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank">mvanhorn/last30days-skill</a>
-                </span>
-                <span class="stars-badge">⭐ +3,692 this week</span>
+                <span class="project-name"><a href="https://github.com/tt-a1i/archify" target="_blank">tt-a1i/archify</a></span>
+                <span class="stars-badge">⭐ +4,378 this week</span>
             </div>
-            <div class="desc-zh">AI Agent社交搜索引擎技能，跨Reddit、X、YouTube、TikTok、HN等15+平台研究任何话题。</div>
-            <div class="highlight">💡 AI社交搜索引擎</div>
-            <div class="meta">
-                <span>⭐ 82,424 total</span>
-                <span>🍴 7,494 forks</span>
-                <span>📝 Python</span>
-            </div>
+            <div class="desc-zh">将任何想法、计划或代码库转化为交互式图表或单页答案：10种图表类型、架构诊断、故事视频和PR演示，支持 Claude Code、Codex、Cursor</div>
+            <div class="highlight">💡 代码库可视化图表生成</div>
+            <div class="meta"><span>⭐ 106,932 total</span><span>🍴 7,402 forks</span><span>📝 JavaScript</span></div>
         </div>
 
         <div class="project">
             <div class="project-header">
                 <span class="rank">10</span>
-                <span class="project-name">
-                    <a href="https://github.com/dmtrKovalenko/fframes" target="_blank">dmtrKovalenko/fframes</a>
-                </span>
-                <span class="stars-badge">⭐ +3,384 this week</span>
+                <span class="project-name"><a href="https://github.com/mvanhorn/last30days-skill" target="_blank">mvanhorn/last30days-skill</a></span>
+                <span class="stars-badge">⭐ +3,451 this week</span>
             </div>
-            <div class="desc-zh">真正快速的编程化视频渲染框架，用代码生成高质量视频。</div>
-            <div class="highlight">💡 极速编程视频渲染</div>
-            <div class="meta">
-                <span>⭐ 6,456 total</span>
-                <span>🍴 207 forks</span>
-                <span>📝 Rust</span>
-            </div>
+            <div class="desc-zh">排名第一的 Agent 社交搜索引擎，跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 平台研究任何话题</div>
+            <div class="highlight">💡 Agent社交搜索引擎</div>
+            <div class="meta"><span>⭐ 82,854 total</span><span>🍴 7,525 forks</span><span>📝 Python</span></div>
         </div>
 
         <footer>
             <p>数据来源: <a href="https://github.com/trending" target="_blank">GitHub Trending</a></p>
-            <p>自动生成于 2026-12-09 10:12:19</p>
+            <p>自动生成于 2026-12-10</p>
         </footer>
     </div>
 </body>
